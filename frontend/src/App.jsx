@@ -9,7 +9,7 @@ import AdminDashboard from "./pages/Admin/admindashboard";
 import AddFood from "./pages/Admin/addfood";
 import ManageFood from "./pages/Admin/managefood";
 import ManageRequests from "./pages/Admin/managerequest";
-
+import UserDetails from "./pages/Admin/userdetails";
 import Customer from "./pages/Customer/customerlayout";
 import CustomerDashboard from "./pages/Customer/customerdashboard";
 import AvailableFood from "./pages/Customer/availablefood";
@@ -28,6 +28,7 @@ function App() {
           <Route path="addfood" element={<AddFood />} />
           <Route path="managefood" element={<ManageFood />} />
           <Route path="requests" element={<ManageRequests />} />
+          <Route path="userdetails" element={<UserDetails />} />
         </Route>
 
         <Route path="/customer" element={<Customer />}>

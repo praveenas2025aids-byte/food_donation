@@ -1,7 +1,9 @@
 
 const User = require("../models/user");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res, next) => {
     try {
         const { name, email, phone, address, password } = req.body;
 
@@ -15,12 +17,14 @@ const registerUser = async (req, res) => {
             });
         }
 
+        const hasedpassword = await bcrypt.hash(password, 10);
+
         const data = new User({
             name,
             email,
             phone,
             address,
-            password
+            password: hasedpassword
         });
 
         await data.save();
@@ -28,20 +32,23 @@ const registerUser = async (req, res) => {
         res.status(200).json({
             success: true,
             message: "Customer Registered Successfully",
-            data: data
+            data: {
+                id: data._id,
+                name: data.name,
+                email: data.email,
+                phone: data.phone,
+                address: data.address,
+                role: data.role
+            }
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Registration Failed",
-            error: error.message
-        });
+        next(error);
     }
 };
 
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
@@ -50,20 +57,37 @@ const loginUser = async (req, res) => {
         if (!user) {
             return res.status(404).json({
                 success: false,
-                message: "Email does not exist"
+                message: "No Email Exists"
             });
         }
 
-        if (password !== user.password) {
+        const validpassword = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!validpassword) {
             return res.status(400).json({
                 success: false,
-                message: "Password is wrong"
+                message: "Password is Wrong"
             });
         }
+
+        const token = jwt.sign(
+            {
+                id: user._id,
+                role: user.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: process.env.JWT_EXPIRES || "1d"
+            }
+        );
 
         res.status(200).json({
             success: true,
             message: "Login Successful",
+            token: token,
             user: {
                 id: user._id,
                 name: user.name,
@@ -75,11 +99,7 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Login Failed",
-            error: error.message
-        });
+        next(error);
     }
 };
 

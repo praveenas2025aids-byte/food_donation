@@ -4,7 +4,7 @@ import { Outlet, Link } from "react-router-dom";
 function Customer() {
     return (
         <div>
-            <h1>Customer Panel</h1>
+            <h1>Customer</h1>
 
             <nav>
                 <Link to="dashboard">Dashboard</Link>

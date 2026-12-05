@@ -16,7 +16,8 @@ const userSchema = new mongoose.Schema({
     phone: {
         type: String,
         required: true,
-        match: [/^[6-9][0-9]{9}$/, "Enter a valid 10-digit phone number"]
+        minlength:[10,"Enter a 10 number digits"],
+        maxlength:[10,"Enter a 10 number digits"],
     },
     address: {
         type: String,
@@ -30,7 +31,7 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        default: "customer"
+        default: "user"
     }
 });
 
