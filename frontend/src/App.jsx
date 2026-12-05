@@ -1,21 +1,44 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Register from "./pages/register";
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Login from "./pages/login";
+import Register from "./pages/register";
 
+import Admin from "./pages/Admin/adminlayout";
+import AdminDashboard from "./pages/Admin/admindashboard";
+import AddFood from "./pages/Admin/addfood";
+import ManageFood from "./pages/Admin/managefood";
+import ManageRequests from "./pages/Admin/managerequest";
 
-
+import Customer from "./pages/Customer/customerlayout";
+import CustomerDashboard from "./pages/Customer/customerdashboard";
+import AvailableFood from "./pages/Customer/availablefood";
+import MyRequests from "./pages/Customer/myrequest";
+import Profile from "./pages/Customer/profile";
 
 function App() {
-  return ( 
-      <BrowserRouter>
+  return (
+    <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Register/>} />
-        <Route path="/login" element={<Login/>} />
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route path="/admin" element={<Admin />}>
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="addfood" element={<AddFood />} />
+          <Route path="managefood" element={<ManageFood />} />
+          <Route path="requests" element={<ManageRequests />} />
+        </Route>
+
+        <Route path="/customer" element={<Customer />}>
+          <Route path="dashboard" element={<CustomerDashboard />} />
+          <Route path="availablefood" element={<AvailableFood />} />
+          <Route path="myrequests" element={<MyRequests />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
       </Routes>
-      </BrowserRouter>
-
-
-   );
+    </BrowserRouter>
+  );
 }
 
 export default App;
